@@ -20,7 +20,7 @@ The estimate form emails each request to the business inbox through [Web3Forms](
 on their device.
 
 One-time setup:
-1. Go to https://web3forms.com, enter `pinklizardservices@gmail.com` and click **Create Access Key**.
+1. Go to https://web3forms.com, enter `pinklizardforms@gmail.com` (the estimates-only inbox) and click **Create Access Key**.
 2. Open the email Web3Forms sends and copy the Access Key (looks like `a1b2c3d4-....`).
 3. In `index.html`, find `web3formsKey: 'YOUR_WEB3FORMS_ACCESS_KEY'` and paste the key between the quotes.
 4. Commit and push. Submit a test request on the live site and check the inbox (and the spam folder the first time;
