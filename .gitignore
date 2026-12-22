@@ -1,0 +1,4 @@
+# Originals and private files: never publish
+/private-assets/
+/review/
+.DS_Store
