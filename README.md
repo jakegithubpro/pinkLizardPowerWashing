@@ -10,6 +10,7 @@ Preview locally: `python3 -m http.server 8765`, then open http://localhost:8765.
 | Phone, email, form key, Google IDs, team photos, service list | `js/config.js` (the phone and email also appear as links in `index.html`) |
 | Google reviews, rating and count | `data/reviews.js` |
 | Before-and-after projects | `data/projects.js` |
+| Privacy policy | `privacy.html` |
 | Styles | `css/site.css` |
 | Behavior: tracking, slider, carousel, estimate form | `js/site.js` |
 | Opening animation, mascot | `js/hero.js`, `js/mascot.js` |
@@ -20,7 +21,7 @@ Add an entry to `REVIEWS`. **First names only**: this repository is public, so n
 ## Add a project
 1. Crop both photos to 4:3 and export each as WebP at 320, 800 and 1430 px wide.
 2. Save them in `images/projects/` as `<id>-before-800.webp`, `<id>-after-800.webp` and so on. Remove location data from the files.
-3. Add an entry to `PROJECTS`. Its category filter appears automatically.
+3. Add an entry to `PROJECTS`. Its category filter appears automatically. For window cleaning use `service: 'window'`; that filter stays hidden until the first genuine project is added.
 
 Keep originals in `private-assets/`, which Git ignores.
 

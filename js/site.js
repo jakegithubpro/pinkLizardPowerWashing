@@ -182,7 +182,9 @@ if (CONFIG.ownerPhoto) $('#owner').insertAdjacentHTML('afterbegin', `<img class=
 const openEstimate = (function estimate() {
   const dlg = $('#estimate'), form = $('#form'), next = $('#estNext'), label = $('#estNextLabel'), err = $('#formError'), body = $('#estBody');
   const show = setupDialog(dlg, $('#estClose'));
-  const picks = $$('input[name=svc]'), chosen = () => SERVICES.filter(s => picks.some(p => p.checked && p.value === s.id)).map(s => s.name);
+  const picks = $$('input[name=svc]'), chosen = () => SERVICES.filter(s => picks.some(p => p.checked && p.value === s.id)).map(s => s.name + (s.id === 'window' ? windowDetail() : ''));
+  const windowDetail = () => { const o = $$('input[name=win]:checked').map(x => x.value); return o.length ? ` (${o.join(', ')})` : ''; };
+  const syncWindow = () => { $('#winOpts').hidden = !picks.find(p => p.value === 'window').checked; };
   const val = id => $('#' + id).value.trim();
   const digits = v => v.replace(/\D/g, '').replace(/^1(?=\d{10})/, '');
   const rules = [
@@ -219,7 +221,7 @@ const openEstimate = (function estimate() {
     const d = digits(el.value).slice(0, 10);
     el.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d;
   });
-  picks.forEach(p => p.addEventListener('change', () => { $('#pickErr').textContent = ''; if (p.checked) track('service_selected', { service: p.value }); }));
+  picks.forEach(p => p.addEventListener('change', () => { $('#pickErr').textContent = ''; syncWindow(); if (p.checked) track('service_selected', { service: p.value }); }));
   $('#estBack').addEventListener('click', () => { if (!busy) go(1); });
 
   function setBusy(on) {
@@ -281,9 +283,10 @@ const openEstimate = (function estimate() {
   return (service, source) => {
     if (dlg.open) return;
     const p = service && step !== 3 && picks.find(x => x.value === service);
-    if (p) { p.checked = true; $('#pickErr').textContent = ''; if (step === 2) go(1); }
+    if (p) { p.checked = true; $('#pickErr').textContent = ''; if (step === 2) go(1); syncWindow(); }
     show();
     $('#' + dlg.getAttribute('aria-labelledby')).focus();
+    if (p) (service === 'window' ? $('#winOpts') : p.parentElement).scrollIntoView({ block: 'nearest' });   // small phones: show what was preselected
     track('estimate_opened', { source: source || 'page', ...(service && { service }) });
   };
 })();

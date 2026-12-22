@@ -26,5 +26,6 @@ const SERVICES = [
   { id: 'driveway', name: 'Driveways & Concrete',   category: 'Driveways & Concrete' },
   { id: 'deck',     name: 'Decks & Patios',         category: 'Decks & Patios' },
   { id: 'fence',    name: 'Fence Cleaning',         category: 'Fences' },
-  { id: 'gutter',   name: 'Gutter Brightening',     category: 'Gutter Brightening' }
+  { id: 'gutter',   name: 'Gutter Brightening',     category: 'Gutter Brightening' },
+  { id: 'window',   name: 'Window Cleaning',        category: 'Window Cleaning' }
 ];
