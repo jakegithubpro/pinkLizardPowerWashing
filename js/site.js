@@ -89,8 +89,8 @@ function makeCompare(root, onUse) {
     if (to === undefined) return; e.preventDefault(); set(to); onUse();
   });
   return (p, sizes) => {
-    set(50);
-    [[after, 'after', p.altAfter], [before, 'before', p.altBefore]].forEach(([img, k, alt]) => {
+    set(50); root.classList.toggle('single', !!p.single);
+    [[after, 'after', p.altAfter], ...(p.single ? [] : [[before, 'before', p.altBefore]])].forEach(([img, k, alt]) => {
       const f = w => `images/projects/${p.id}-${k}-${w}.webp`;
       img.loading = 'lazy'; img.alt = alt; img.sizes = sizes; img.srcset = `${f(800)} 800w, ${f(1430)} 1430w`; img.src = f(800);
     });

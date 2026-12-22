@@ -21,7 +21,7 @@ Add an entry to `REVIEWS`. **First names only**: this repository is public, so n
 ## Add a project
 1. Crop both photos to 4:3 and export each as WebP at 320, 800 and 1430 px wide.
 2. Save them in `images/projects/` as `<id>-before-800.webp`, `<id>-after-800.webp` and so on. Remove location data from the files.
-3. Add an entry to `PROJECTS`. Its category filter appears automatically. For window cleaning use `service: 'window'`; that filter stays hidden until the first genuine project is added.
+3. Add an entry to `PROJECTS`. Its category filter appears automatically. For window cleaning use `service: 'window'`; add `single: true` to show one photo without a slider (only the `after` images are needed).
 
 Keep originals in `private-assets/`, which Git ignores.
 
